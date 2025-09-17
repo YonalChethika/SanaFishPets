@@ -1,0 +1,476 @@
+<html class="scroll-smooth" lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <title>
+            Smart Trade - My Account
+        </title>
+        <script src="https://cdn.tailwindcss.com">
+        </script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+        <link rel="stylesheet" href="assets/css/notification.css"/>
+        <style>
+            body {
+                font-family: 'Inter', sans-serif;
+            }
+
+        </style>
+    </head>
+    <body class="bg-gray-50 min-h-screen flex flex-col" onload="loadData(); loadProductData(); loadClientSellingProducts(); loadClientViewOrders(); loadSellerOrders();">
+        <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-grow">
+            <!-- Header with profile icon and greeting -->
+            <header class="bg-white shadow sticky top-0 z-30">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between h-auto py-3 gap-y-2">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-2 text-blue-700 font-semibold text-xl select-none w-full sm:w-auto justify-between">
+                        <a href="index.html" class="flex items-center space-x-2" aria-label="Sana Fish homepage">
+                            <img src="https://storage.googleapis.com/a1aa/image/336cee22-9861-4297-dee4-1946619d156c.jpg" alt="Sana Fish Logo" class="w-8 h-8" loading="lazy" />
+                            <span>Sana Fish</span>
+                        </a>
+
+                        <!-- Hamburger (Visible on small devices only) -->
+                        <button id="hamburger" class="text-2xl sm:hidden focus:ring-2 focus:ring-blue-500 rounded" aria-label="Menu">
+                            ☰
+                        </button>
+                    </div>
+
+                    <!-- Right Icons & Search -->
+                    <nav class="flex flex-wrap items-center justify-end space-x-4 w-full sm:w-auto">
+                        <!-- Search Bar -->
+                        <div class="relative w-full sm:w-48 md:w-60 lg:w-72 order-2 sm:order-none mt-2 sm:mt-0">
+                            <input type="search" id="search" name="search"
+                                   class="w-full rounded-full border border-blue-300 py-2 pl-10 pr-4 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition text-sm"
+                                   placeholder="Search fish, aquariums..." autocomplete="off" />
+                            <span class="absolute inset-y-0 left-3 flex items-center text-blue-400 pointer-events-none">
+                                <i class="fas fa-search"></i>
+                            </span>
+                        </div>
+
+                        <!-- Icons -->
+                        <div class="flex items-center space-x-3 text-blue-700 order-1 sm:order-none w-full sm:w-auto justify-end">
+                            <!-- Wishlist -->
+                            <button aria-label="Wishlist" class="relative focus:ring-2 focus:ring-blue-500 rounded">
+                                <i class="fas fa-heart fa-lg"></i>
+                                <span class="absolute -top-1 -right-2 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center font-semibold">3</span>
+                            </button>
+
+                            <!-- Cart -->
+                            <button aria-label="Cart" class="relative focus:ring-2 focus:ring-blue-500 rounded">
+                                <i class="fas fa-shopping-cart fa-lg"></i>
+                                <span class="absolute -top-1 -right-2 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center font-semibold">2</span>
+                            </button>
+
+                            <!-- Profile -->
+                            <div class="relative" id="profile-container">
+                                <button id="profile-toggle" aria-label="User profile menu" class="focus:ring-2 focus:ring-blue-500 rounded">
+                                    <i class="fas fa-user-circle fa-lg"></i>
+                                </button>
+                                <div class="my-account-dropdown hidden absolute right-0 mt-2 w-64 bg-white border rounded-lg shadow-lg z-50 p-4 space-y-3" id="profile-menu">
+                                    <span class="text-sm font-semibold text-gray-700 block border-b pb-2">Quick Links</span>
+                                    <ul class="space-y-2 text-blue-700">
+                                        <li><a href="my-account.html"><i class="fas fa-user mr-2"></i> My Account</a></li>
+                                        <li><a href="#"><i class="fas fa-headset mr-2"></i> Support</a></li>
+                                        <li><a href="#"><i class="fas fa-globe mr-2"></i> Language</a></li>
+                                    </ul>
+                                    <div class="border-t pt-3">
+                                        <a href="sign-in.html" class="block text-blue-600 font-semibold">Login</a>
+                                        <p class="text-sm mt-1">No account yet? <a href="sign-up.html" class="text-blue-500 font-medium">REGISTER HERE</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+
+                <!-- Mobile Menu (No change) -->
+                <div id="mobile-menu" class="fixed top-0 right-0 h-full w-64 bg-white shadow-lg p-6 overflow-y-auto z-50 hidden flex-col space-y-6">
+                    <button id="mobile-menu-close" class="self-end text-blue-700 text-3xl focus:ring-2 focus:ring-blue-500 rounded">×</button>
+                    <nav class="flex flex-col space-y-4 text-blue-700 font-semibold text-lg">
+                        <a href="#">Menu-1</a>
+                        <a href="#">Menu-2</a>
+                        <a href="#">Menu-3</a>
+                        <a href="#">Menu-4</a>
+                        <a href="#">Menu-5</a>
+                        <a href="#">View Cart</a>
+                    </nav>
+                </div>
+            </header>
+            <br/>
+            <header class="flex items-center space-x-4 mb-8">
+
+                <img alt="Circular profile icon showing a friendly young person with short hair and a blue shirt smiling" class="w-20 h-20 rounded-full object-cover border-2 border-blue-500" height="80" src="https://storage.googleapis.com/a1aa/image/1dd9afd9-e2d5-4530-75fb-86f09d8e60c9.jpg" width="80"/>
+                <div>
+                    <h1 class="text-2xl font-semibold text-gray-900" id="username">
+                        Hello Name
+                    </h1>
+                    <p class="text-sm text-gray-500" id="since">
+                        Sana Fish Member Since Sep 2024
+                    </p>
+                </div>
+            </header>
+            <!-- Icon Buttons Card -->
+            <section aria-label="Account navigation" class="bg-white rounded-xl shadow-md p-4 flex justify-between max-w-full overflow-x-auto scrollbar-thin scrollbar-thumb-blue-300 scrollbar-track-gray-100">
+                <button aria-controls="section-account-details" aria-selected="true" class="flex flex-col items-center space-y-2 flex-shrink-0 px-4 py-3 rounded-lg cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 bg-blue-50 text-blue-700" id="btn-account-details" type="button">
+                    <i class="fas fa-user-circle fa-2x">
+                    </i>
+                    <span class="text-sm font-medium select-none">
+                        Account Details
+                    </span>
+                </button>
+                <button aria-controls="section-products" aria-selected="false" class="flex flex-col items-center space-y-2 flex-shrink-0 px-4 py-3 rounded-lg cursor-pointer hover:bg-blue-50 text-gray-600 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1" id="btn-products" type="button">
+                    <i class="fas fa-box-open fa-2x">
+                    </i>
+                    <span class="text-sm font-medium select-none">
+                        Products
+                    </span>
+                </button>
+                <button aria-controls="section-product-listing" aria-selected="false" class="flex flex-col items-center space-y-2 flex-shrink-0 px-4 py-3 rounded-lg cursor-pointer hover:bg-blue-50 text-gray-600 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1" id="btn-product-listing" type="button">
+                    <i class="fas fa-list-alt fa-2x">
+                    </i>
+                    <span class="text-sm font-medium select-none">
+                        Product Listing
+                    </span>
+                </button>
+                <button aria-controls="section-orders" aria-selected="false" class="flex flex-col items-center space-y-2 flex-shrink-0 px-4 py-3 rounded-lg cursor-pointer hover:bg-blue-50 text-gray-600 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1" id="btn-orders" type="button">
+                    <i class="fas fa-shopping-cart fa-2x">
+                    </i>
+                    <span class="text-sm font-medium select-none">
+                        My Orders
+                    </span>
+                </button>
+                <button aria-controls="section-sellersorders" aria-selected="false" class="flex flex-col items-center space-y-2 flex-shrink-0 px-4 py-3 rounded-lg cursor-pointer hover:bg-blue-50 text-gray-600 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1" id="btn-clinetorders" type="button">
+                    <i class="fas fa-shopping-cart fa-2x">
+                    </i>
+                    <span class="text-sm font-medium select-none">
+                        Seller Order List
+                    </span>
+                </button>
+                <button aria-controls="section-address" aria-selected="false" class="flex flex-col items-center space-y-2 flex-shrink-0 px-4 py-3 rounded-lg cursor-pointer hover:bg-blue-50 text-gray-600 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1" id="btn-address" type="button">
+                    <i class="fas fa-map-marker-alt fa-2x">
+                    </i>
+                    <span class="text-sm font-medium select-none">
+                        Address
+                    </span>
+                </button>
+                <button onclick="signOut();" aria-controls="section-logout" aria-selected="false" class="flex flex-col items-center space-y-2 flex-shrink-0 px-4 py-3 rounded-lg cursor-pointer hover:bg-red-100 text-red-600 hover:text-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1" id="btn-logout" type="button">
+                    <i class="fas fa-sign-out-alt fa-2x">
+                    </i>
+                    <span class="text-sm font-medium select-none">
+                        Logout
+                    </span>
+                </button>
+            </section>
+            <!-- Sections container -->
+            <section class="mt-8">
+                <!-- Account Details Section -->
+                <section aria-labelledby="btn-account-details" class="space-y-8" id="section-account-details" role="tabpanel">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-4">
+                        Account Details
+                    </h2>
+
+                    <div aria-label="Personal Info" class="bg-white rounded-xl shadow-md p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                Personal Info
+                            </h3>
+                            <p class="text-danger" id="message"></p>
+                            <form class="space-y-4" id="form-personal-info">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1" for="first-name">
+                                            First Name
+                                        </label>
+                                        <input class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="firstName" name="firstName"  type="text"/>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1" for="last-name">
+                                            Last Name
+                                        </label>
+                                        <input class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="lastName" name="lastName"  type="text"/>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1" for="address-line-1">
+                                        Address Line 1
+                                    </label>
+                                    <input class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="lineOne" name="lineOne"  type="text"/>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1" for="address-line-2">
+                                        Address Line 2
+                                    </label>
+                                    <input class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="lineTwo" name="lineTwo"  type="text"/>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1" for="postal-code">
+                                            Postal Code
+                                        </label>
+                                        <input class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="postalCode" name="postalCode"  type="text"/>
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-sm font-medium text-gray-700 mb-1" for="city">
+                                            City
+                                            <select class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"  id="citySelect">
+                                                <option value="0">Select</option>
+                                            </select>
+
+                                        </label>
+
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                                Password Change
+                            </h3>
+                            <form class="space-y-4" id="form-password-change">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1" for="current-password">
+                                        Current Password
+                                    </label>
+                                    <input class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="currentPassword" name="currentPassword"  type="password"/>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1" for="new-password">
+                                        New Password
+                                    </label>
+                                    <input class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="newPassword" name="newPassword" type="password"/>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1" for="confirm-password">
+                                        Confirm Password
+                                    </label>
+                                    <input class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="confirmPassword" name="confirmPassword"  type="password"/>
+                                </div>
+                                <button class="mt-2 inline-flex justify-center rounded-md border border-transparent bg-blue-600 px-6 py-2 text-white font-semibold hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1" type="submit" onclick="saveChanges();">
+                                    Save Changes
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+                <!-- Products Section -->
+                <section aria-labelledby="btn-products" class="hidden" id="section-products" role="tabpanel">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">
+                        Create New Product
+                    </h2>
+                    <p class="text-danger" id="message">Hello</p>
+                    <form class="bg-white rounded-xl shadow-md p-6 space-y-6 max-w-4xl" id="form-create-product">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="category">
+                                    Category
+                                </label>
+                                <select class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="category" name="category" onchange="loadVarietys();">
+                                    <option  value="0"> Select category  </option>
+
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="variety">
+                                    Variety
+                                </label>
+                                <select class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="variety" name="variety">
+                                    <option  value="0">Select variety</option>
+
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="title">
+                                    Title
+                                </label>
+                                <input  class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="title" name="title"  type="text"/>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="description">
+                                    Description
+                                </label>
+                                <textarea  class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none" id="description" name="description"  rows="3"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="storage">
+                                    Storage
+                                </label>
+                                <select class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="storage" name="storage">
+                                    <option  value="0">Select the Storage</option>
+
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="color">
+                                    Color
+                                </label>
+                                <select class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="color" name="color">
+                                    <option  value="0"> Select color </option>
+
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="quality">
+                                    Quality
+                                </label>
+                                <select class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="quality" name="quality">
+                                    <option  value="0">  Select quality </option>
+
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="price">
+                                    Price (Rs)
+                                </label>
+                                <input class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="price"   placeholder="0.00"  type="text" pattern="^\d+(\.\d{2})?$"/>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="quantity">
+                                    Quantity
+                                </label>
+                                <input class="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="qty" min="1"   type="number"/>
+                            </div>
+                        </div>
+                        <fieldset class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                            <legend class="sr-only">
+                                Image Uploads
+                            </legend>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="image1">
+                                    Image 1
+                                </label>
+                                <input accept="image/*" class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer" id="img1"  type="file"/>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="image2">
+                                    Image 2
+                                </label>
+                                <input accept="image/*" class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer" id="img2"  type="file"/>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="image3">
+                                    Image 3
+                                </label>
+                                <input accept="image/*" class="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer" id="img3"  type="file"/>
+                            </div>
+                        </fieldset>
+                        <button onclick="saveProduct();" class="inline-flex justify-center rounded-md border border-transparent bg-blue-600 px-6 py-2 text-white font-semibold hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1" type="button">
+                            Add Product to Listing
+                        </button>
+                    </form>
+                </section>
+                <!-- Product Listing Section -->
+                <section aria-labelledby="btn-product-listing" class="hidden" id="section-product-listing" role="tabpanel">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">
+                        Product Listing
+                    </h2>
+                    <div   class="overflow-x-auto rounded-xl shadow-md bg-white">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-blue-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">ID</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Title</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Price (Rs)</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Quantity</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Date</th>
+                                    <th class="px-6 py-3 text-center text-xs font-semibold text-blue-700 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientProductTable">
+                                <!-- JS will inject rows here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Orders Section -->
+                <section aria-labelledby="btn-orders" class="hidden" id="section-orders" role="tabpanel">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">
+                        My  Orders
+                    </h2>
+                    <div class="overflow-x-auto rounded-xl shadow-md bg-white">
+
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-blue-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Order ID</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Product</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Quantity</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Price (Rs)</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Delivery Type</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Order Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientOrdersTable">
+                                <!-- orders will be injected here -->
+                            </tbody>
+                        </table>
+
+                    </div>
+                </section>
+
+
+                <section aria-labelledby="btn-section-clinetorders" class="hidden" id="section-clinetorders" role="tabpanel">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">
+                        Seller Order List
+                    </h2>
+                    <div class="overflow-x-auto rounded-xl shadow-md bg-white">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-blue-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Order ID</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Client Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Product</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Quantity</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Delivery Type</th>
+                                    <th class="px-6 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sellerOrdersTable">
+                                <!-- JS will inject rows here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Address Section -->
+                <section aria-labelledby="btn-address" class="hidden" id="section-address" role="tabpanel">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">
+                        Current Shipping Address
+                    </h2>
+                    <div aria-label="Current Shipping Address" class="relative bg-white rounded-xl shadow-md p-6 max-w-md">
+                        <button aria-label="Edit shipping address" class="absolute top-4 right-4 text-gray-500 hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" type="button">
+                            <i class="fas fa-pencil-alt fa-lg">
+                            </i>
+                        </button>
+                        <p class="text-gray-900 font-semibold text-lg mb-2">
+                            Name: Name
+                        </p>
+                        <p class="text-gray-700 mb-1">
+                            Email: example@email.com
+                        </p>
+                        <p class="text-gray-700">
+                            Phone: Phone Number
+                        </p>
+                    </div>
+                </section>
+                <!-- Logout Section -->
+                <section aria-labelledby="btn-logout" class="hidden" id="section-logout" role="tabpanel">
+                    <div class="max-w-md">
+                        <button class="w-full rounded-md bg-red-600 px-6 py-3 text-white font-semibold hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1" type="button">
+                            Logout
+                        </button>
+                    </div>
+                </section>
+            </section>
+        </main>
+        <script src="assets/js/main.js"></script>
+
+        <script src="assets/js/my-account.js"></script>
+        <script src="assets/js/sign-out.js"></script>
+        <script src="assets/js/product.listing.js"></script>
+        <script src="assets/js/notification.js"></script>
+
+        <script src="assets/js/ClientSellingProducts.js"></script>
+        <script src="assets/js/checkorder.js"></script>
+    </body>
+</html>

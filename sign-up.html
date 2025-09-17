@@ -1,0 +1,91 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Sana Fish - Sign Up
+  </title>
+  <link href="assets/images/Sana Fish Logo Design.png" rel="icon"/>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+ <link href="assets/css/main.css" rel="stylesheet"/>
+ </head>
+ <body class="bg-white text-blue-900 min-h-screen flex items-center justify-center p-6">
+  <main class="max-w-7xl w-full bg-white rounded-lg shadow-lg overflow-hidden flex flex-col md:flex-row" style="min-height: 600px">
+   <!-- Left side: Form and branding -->
+   <section class="flex-1 p-8 md:p-16 flex flex-col justify-center relative overflow-hidden">
+    <!-- Animated bubbles container -->
+    <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+     <div class="bubble">
+     </div>
+     <div class="bubble">
+     </div>
+     <div class="bubble">
+     </div>
+     <div class="bubble">
+     </div>
+     <div class="bubble">
+     </div>
+     <div class="bubble">
+     </div>
+    </div>
+    <!-- Logo and branding -->
+    <div class="mb-10 flex items-center space-x-3 z-10">
+        <img alt="Sana Fish logo, a stylized blue fish icon" class="w-12 h-12" height="48" loading="lazy" src="assets/images/Sana Fish Logo Design.png" width="48"/>
+     <h1 class="text-3xl font-semibold tracking-wide text-blue-700 select-none z-10">
+      Sana Fish
+     </h1>
+    </div>
+    <h2 class="text-2xl font-semibold mb-6 z-10">
+     Create your account
+    </h2>
+       <p id="message" class="text-danger"></p>
+    <form action="#" autocomplete="off" class="z-10" method="POST" novalidate="">
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div>
+       <label class="block mb-2 text-sm font-medium text-blue-800" for="firstName">
+        First Name
+       </label>
+       <input class="w-full rounded-md border border-blue-300 px-4 py-2 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" id="firstName" name="firstName" placeholder="John" required="" type="text"/>
+      </div>
+      <div>
+       <label class="block mb-2 text-sm font-medium text-blue-800" for="lastName">
+        Last Name
+       </label>
+       <input class="w-full rounded-md border border-blue-300 px-4 py-2 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" id="lastName" name="lastName" placeholder="Doe" required="" type="text"/>
+      </div>
+     </div>
+     <div class="mb-6">
+      <label class="block mb-2 text-sm font-medium text-blue-800" for="email">
+       Email Address
+      </label>
+      <input class="w-full rounded-md border border-blue-300 px-4 py-2 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" id="email" name="email" placeholder="john.doe@example.com" required="" type="email"/>
+     </div>
+     <div class="mb-8">
+      <label class="block mb-2 text-sm font-medium text-blue-800" for="password">
+       Password
+      </label>
+      <input class="w-full rounded-md border border-blue-300 px-4 py-2 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" id="password" minlength="8" name="password" placeholder="********" required="" type="password"/>
+     </div>
+        <button onclick="signUp();" class="w-full md:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-md px-6 py-3 transition focus:outline-none focus:ring-4 focus:ring-blue-300" type="button">
+      Create Account
+     </button>
+    </form>
+    <p class="mt-6 text-center text-blue-700 z-10">
+     Already have an account?
+     <a class="font-semibold hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" href="sign-in.html">
+      Sign in
+     </a>
+    </p>
+   </section>
+   <!-- Right side: Image on desktop only -->
+   <section aria-hidden="true" class="hidden md:flex flex-1 relative overflow-hidden bg-blue-50 items-center justify-center">
+       <img alt="A vibrant koi pond with colorful koi fish swimming in clear water surrounded by green aquatic plants and smooth rocks, sunlight filtering through water surface" class="object-cover w-full h-full" height="800" loading="lazy" src="assets/images/fish1.jpg" width="600"/>
+    
+   </section>
+  </main>
+     <script src="assets/js/sign-up.js"></script>
+ </body>
+</html>

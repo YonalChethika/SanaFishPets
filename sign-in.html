@@ -1,0 +1,66 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Sana Fish - Sign In
+  </title>
+  <link href="assets/images/Sana Fish Logo Design.png" rel="icon"/>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="assets/css/main.css" rel="stylesheet"/>
+ </head>
+ <body class="flex items-center justify-center min-h-screen p-6 relative">
+  <!-- Animated bubbles background -->
+  <div aria-hidden="true" class="absolute inset-0 pointer-events-none z-0">
+   <div class="bubble"></div>
+   <div class="bubble"></div>
+   <div class="bubble"></div>
+   <div class="bubble"></div>
+   <div class="bubble"></div>
+   <div class="bubble"></div>
+  </div>
+  <!-- Animated fish swimming -->
+ <main class="relative z-20 w-full max-w-md bg-white rounded-lg shadow-lg p-8 md:p-12">
+   <div class="mb-10 flex items-center space-x-3">
+       <img alt="Sana Fish logo, a stylized blue fish icon" class="w-12 h-12" height="48" loading="lazy" src="assets/images/Sana Fish Logo Design.png" width="48"/>
+    <h1 class="text-3xl font-semibold tracking-wide text-blue-700 select-none">
+     Sana Fish
+    </h1>
+   </div>
+   <h2 class="text-2xl font-semibold mb-6 text-blue-900">
+    Sign in to your account
+   </h2>
+        <p id="message" class="text-danger"></p>
+   <form action="#" autocomplete="off" class="space-y-6" method="POST" novalidate="">
+    <div>
+     <label class="block mb-2 text-sm font-medium text-blue-800" for="email">
+      Email Address
+     </label>
+     <input class="w-full rounded-md border border-blue-300 px-4 py-2 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" id="email" name="email" placeholder="john.doe@example.com" required="" type="email"/>
+    </div>
+    <div>
+     <label class="block mb-2 text-sm font-medium text-blue-800" for="password">
+      Password
+     </label>
+     <input class="w-full rounded-md border border-blue-300 px-4 py-2 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" id="password" name="password" placeholder="********" required="" type="password"/>
+    </div>
+    <button  onclick="signIn();" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-md px-6 py-3 transition focus:outline-none focus:ring-4 focus:ring-blue-300" type="button">
+     Sign In
+    </button>
+   </form>
+   <p class="mt-6 text-center text-blue-700">
+    Don’t have an account?
+    <a class="font-semibold hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" href="sign-up.html">
+     Register here
+    </a>
+    <br/>
+     <br/>
+     <a href="verify-account.html" class="font-semibold hover:underline focus:outline-none focus:ring-2 focus:ring-red-500 rounded">Verify Your Account</a>
+   </p>
+  </main>
+  <script src="assets/js/sign-in.js"></script>
+ </body>
+</html>

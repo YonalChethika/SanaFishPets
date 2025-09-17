@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title>
+            Sana Fish - Home
+        </title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+        <link href="assets/css/main1.css" rel="stylesheet" />
+        <link rel="stylesheet" href="assets/css/notification.css"/>
+        <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
+        <style>
+            /* Custom animations */
+            @keyframes fadeInUp {
+                0% {
+                    transform: translateY(20px);
+                    opacity: 0;
+                }
+
+                100% {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+
+            .fade-in-up {
+                animation: fadeInUp 0.8s ease-in-out;
+            }
+
+            /* Image hover zoom */
+            .product-image img {
+                transition: transform 0.4s ease;
+            }
+
+            .product-card:hover .product-image img {
+                transform: scale(1.05);
+            }
+
+            /* Show hover actions */
+            .hover-action {
+                opacity: 0;
+                transition: opacity 0.4s ease;
+            }
+
+            .product-card:hover .hover-action {
+                opacity: 1;
+            }
+
+            /* jQuery UI slider customization */
+            #slider-range {
+                margin-top: 10px;
+            }
+
+            .amount-range {
+                width: 100%;
+                border: none;
+                background: transparent;
+                text-align: center;
+                font-weight: 600;
+                color: #2563eb;
+                /* Tailwind blue-600 */
+                font-size: 1rem;
+                pointer-events: none;
+            }
+        </style>
+    </head>
+
+    <body class="min-h-screen flex flex-col"  onload="loadData();">
+        <header class="bg-white shadow sticky top-0 z-30">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between h-auto py-3 gap-y-2">
+                <!-- Logo -->
+                <div
+                    class="flex items-center space-x-2 text-blue-700 font-semibold text-xl select-none w-full sm:w-auto justify-between">
+                    <a href="index.html" class="flex items-center space-x-2" aria-label="Sana Fish homepage">
+                        <img src="https://storage.googleapis.com/a1aa/image/336cee22-9861-4297-dee4-1946619d156c.jpg" alt="Sana Fish Logo"
+                             class="w-8 h-8" loading="lazy" />
+                        <span>Sana Fish</span>
+                    </a>
+
+                    <!-- Hamburger (Visible on small devices only) -->
+                    <button id="hamburger" class="text-2xl sm:hidden focus:ring-2 focus:ring-blue-500 rounded" aria-label="Menu">
+                        ☰
+                    </button>
+                </div>
+
+                <!-- Right Icons & Search -->
+                <nav class="flex flex-wrap items-center justify-end space-x-4 w-full sm:w-auto">
+                    <!-- Search Bar -->
+                    <div class="relative w-full sm:w-48 md:w-60 lg:w-72 order-2 sm:order-none mt-2 sm:mt-0">
+                        <input type="search" id="search" name="search"
+                               class="w-full rounded-full border border-blue-300 py-2 pl-10 pr-4 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition text-sm"
+                               placeholder="Search fish, aquariums..." autocomplete="off" />
+                        <span class="absolute inset-y-0 left-3 flex items-center text-blue-400 pointer-events-none">
+                            <i class="fas fa-search"></i>
+                        </span>
+                    </div>
+
+                    <!-- Icons -->
+                    <div class="flex items-center space-x-3 text-blue-700 order-1 sm:order-none w-full sm:w-auto justify-end">
+                        <!-- Wishlist -->
+                        <button aria-label="Wishlist" class="relative focus:ring-2 focus:ring-blue-500 rounded">
+                            <i class="fas fa-heart fa-lg"></i>
+                            <span
+                                class="absolute -top-1 -right-2 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center font-semibold">3</span>
+                        </button>
+
+                        <!-- Cart -->
+                        <button aria-label="Cart" class="relative focus:ring-2 focus:ring-blue-500 rounded">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                            <span
+                                class="absolute -top-1 -right-2 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center font-semibold">2</span>
+                        </button>
+
+                        <!-- Profile -->
+                        <div class="relative" id="profile-container">
+                            <button id="profile-toggle" aria-label="User profile menu" class="focus:ring-2 focus:ring-blue-500 rounded">
+                                <i class="fas fa-user-circle fa-lg"></i>
+                            </button>
+                            <div class="my-account-dropdown hidden absolute right-0 mt-2 w-64 bg-white border rounded-lg shadow-lg z-50 p-4 space-y-3"
+                                 id="profile-menu">
+                                <span class="text-sm font-semibold text-gray-700 block border-b pb-2">Quick Links</span>
+                                <ul class="space-y-2 text-blue-700">
+                                    <li><a href="my-account.html"><i class="fas fa-user mr-2"></i> My Account</a></li>
+                                    <li><a href="#"><i class="fas fa-headset mr-2"></i> Support</a></li>
+                                    <li><a href="#"><i class="fas fa-globe mr-2"></i> Language</a></li>
+                                </ul>
+                                <div class="border-t pt-3">
+                                    <a href="sign-in.html" class="block text-blue-600 font-semibold">Login</a>
+                                    <p class="text-sm mt-1">No account yet? <a href="sign-up.html" class="text-blue-500 font-medium">REGISTER
+                                            HERE</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Mobile Menu (No change) -->
+            <div id="mobile-menu"
+                 class="fixed top-0 right-0 h-full w-64 bg-white shadow-lg p-6 overflow-y-auto z-50 hidden flex-col space-y-6">
+                <button id="mobile-menu-close" class="self-end text-blue-700 text-3xl focus:ring-2 focus:ring-blue-500 rounded">×</button>
+                <nav class="flex flex-col space-y-4 text-blue-700 font-semibold text-lg">
+                    <a href="#">Menu-1</a>
+                    <a href="#">Menu-2</a>
+                    <a href="#">Menu-3</a>
+                    <a href="#">Menu-4</a>
+                    <a href="#">Menu-5</a>
+                    <a href="#">View Cart</a>
+                </nav>
+            </div>
+        </header>
+        <button class="lg:hidden bg-blue-600 text-white px-4 py-2 rounded-lg" onclick="toggleSidebar()">Filters</button>
+        <main class="flex-1 py-6">
+
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+                    <aside id="sidebar" class="space-y-6 lg:col-span-1 bg-white p-6 rounded-xl shadow fade-in-up">
+
+                        <!-- CATEGORY Filter -->
+                        <div class="filter-section">
+                            <h2 class="text-lg font-semibold mb-2">Category</h2>
+                            <ul id="category-options" class="space-y-2">
+                                <li id="category-li"><a id="category-a" class="filter-option block px-4 py-2 border rounded hover:bg-blue-100">All Categories</a></li>
+                                <!--              <li><a href="#" data-type="category" data-value="Smartphones" class="filter-option block px-4 py-2 border rounded hover:bg-blue-100">Smartphones</a></li>
+                                              <li><a href="#" data-type="category" data-value="Accessories" class="filter-option block px-4 py-2 border rounded hover:bg-blue-100">Accessories</a></li>
+                                              <li><a href="#" data-type="category" data-value="Tablets" class="filter-option block px-4 py-2 border rounded hover:bg-blue-100">Tablets</a></li>-->
+                            </ul>
+                        </div>
+
+                        <!-- COLOR Filter -->
+                        <div class="filter-section">
+                            <h2 class="text-lg font-semibold mb-2">Color</h2>
+                            <ul id="color-options" class="grid grid-cols-4 gap-3">
+                                <li id="color-li" style="border-color: black;">
+                                    <a id="color-a"
+                                       class="color-extra-02 filter-option block w-10 h-10 border rounded-full hover:ring-2 hover:ring-blue-300 cursor-pointer"
+                                       style="background: red;">
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!--                        <div class="filter-section">
+                                                    <h2 class="text-lg font-semibold mb-2">Color</h2>
+                                                    <ul id="color-options"  class="space-y-2" >
+                        
+                        
+                        
+                                                        <li id="color-li" style="border-color: red;">
+                                                            <a id="color-a"
+                                                               style="background: red;"
+                                                               class="color-extra-02 filter-option block w-10 h-10 border rounded-full hover:ring-2 hover:ring-blue-300">
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                        
+                                                </div>-->
+
+                        <!-- QUALITY Filter -->
+                        <div class="filter-section">
+                            <h2 class="text-lg font-semibold mb-2">Quality</h2>
+                            <ul id="quality-options"  class="space-y-2">
+                                <li id="quality-li"><a id="quality-a" class="filter-option block px-4 py-2 border rounded hover:bg-blue-100">All Qualities</a></li>
+                                <!--              <li><a href="#" data-type="quality" data-value="High" class="filter-option block px-4 py-2 border rounded hover:bg-blue-100">High</a></li>
+                                              <li><a href="#" data-type="quality" data-value="Medium" class="filter-option block px-4 py-2 border rounded hover:bg-blue-100">Medium</a></li>
+                                              <li><a href="#" data-type="quality" data-value="Low" class="filter-option block px-4 py-2 border rounded hover:bg-blue-100">Low</a></li>-->
+                            </ul>
+                        </div>
+
+                        <!-- STORAGE Filter -->
+                        <div class="filter-section">
+                            <h2 class="text-lg font-semibold mb-2">Storage</h2>
+                            <ul id="storage-options" id="storage-options" class="space-y-2">
+                                <li id="storage-li"><a id="storage-a" class="filter-option block px-4 py-2 border rounded hover:bg-blue-100">All Storage</a></li>
+                                <!--              <li><a href="#" data-type="storage" data-value="64GB" class="filter-option block px-4 py-2 border rounded hover:bg-blue-100">64 GB</a></li>
+                                              <li><a href="#" data-type="storage" data-value="128GB" class="filter-option block px-4 py-2 border rounded hover:bg-blue-100">128 GB</a></li>
+                                              <li><a href="#" data-type="storage" data-value="256GB" class="filter-option block px-4 py-2 border rounded hover:bg-blue-100">256 GB</a></li>-->
+                            </ul>
+                        </div>
+
+                        <!-- Price range slider as is -->
+                        <div class="toggle-list product-price-range active">
+                            <h6 class="title text-lg font-semibold mb-2">PRICE</h6>
+                            <div class="shop-submenu">
+                                <form action="#" class="mt-2">
+                                    <div id="slider-range"></div>
+                                    <div class="flex justify-center mt-4">
+                                        <input id="amount" type="text" class="amount-range" readonly />
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+
+                        <button onclick="searchProduct(0);"
+                                class="w-full mt-4 bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition">
+                            Search Products
+                        </button>
+                        <div class="mt-4">
+                            <button id="reset-filters"
+                                    class="w-full bg-red-600 text-white py-2 px-4 rounded-lg hover:bg-red-700 transition-all duration-300">
+                                Reset Filters
+                            </button>
+                        </div>
+                    </aside>
+
+                    <section class="lg:col-span-3 space-y-6">
+                        <!-- Sorting -->
+                        <div class="flex flex-col md:flex-row justify-between items-center bg-white p-4 rounded-xl shadow">
+                            <span class="text-sm font-medium mb-2 md:mb-0">Showing 1-10 of <span id="all-item-count"></span> results</span>
+                            <select id="st-sort" class="border px-3 py-2 rounded-lg text-sm">
+                                <option>Sort by Latest</option>
+                                <option>Sort by Oldest</option>
+                                <option>Sort by Name</option>
+                                <option>Sort by Price</option>
+                            </select>
+                        </div>
+
+                        <div id="st-product-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 fade-in-up">
+                            <!-- Products will be inserted here dynamically -->
+                            <div id="st-product" class="border rounded-lg overflow-hidden">
+                                <a href="#" id="st-product-a-1">
+                                    <img id="st-product-img-1" src="assets/images/product/product-01.png" alt="Similar Product"
+                                         class="w-full h-48 object-cover">
+                                </a>
+                                <div class="p-4">
+                                    <h5 class="font-semibold text-sm mb-1" id="st-product-title-1">iPhone 15 Pro</h5>
+                                    <!--<p class="text-xs text-gray-500 mb-1" id="st-product-storage-1">128 </p>-->
+                                    <p class="text-blue-600 font-bold mb-2" id="st-product-price-1">Rs. 200,000</p>
+                                    <div class="flex items-center space-x-2">
+                                        <span id="st-product-color-border-1" class="w-4 h-4 border rounded-full">
+                                            <span id="st-product-color-background-1" class="block w-full h-full rounded-full"></span>
+                                        </span>
+                                    </div>
+                                    <div class="product-hover-action mt-10">
+                                        <ul class="cart-action flex space-x-4 justify-center text-gray-700">
+                                            <li class="wishlist">
+                                                <a href="#" class="text-lg hover:text-red-500">
+                                                    <i class="far fa-heart"></i>
+                                                </a>
+                                            </li>
+                                            <li class="select-option">
+                                                <a href="#" id="st-product-add-to-cart"
+                                                   class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add to Cart</a>
+                                            </li>
+                                            <li class="quickview">
+                                                <a href="#" id="st-product-a-2" class="text-lg hover:text-green-500">
+                                                    <i class="far fa-eye"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="flex justify-center pt-4" id="st-pagination-container">
+                            <a href="#" class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition axil-btn btn-bg-primary ml--10" id="st-pagination-button">Prev</a>
+                        </div>
+<!--                        <div class="flex justify-center pt-4">
+                            <button id="pagination-btn"
+                                    class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
+                                Load More
+                            </button>
+                        </div>-->
+
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-blue-100 text-blue-900 select-none">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- About Sana Fish -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">About Sana Fish</h3>
+                    <p class="text-sm max-w-xs">Connecting fish lovers &amp; sellers across the world.</p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a class="hover:text-blue-700 focus:outline-none focus:underline" href="index.html">Home</a></li>
+                        <li><a class="hover:text-blue-700 focus:outline-none focus:underline" href="#">Shop</a></li>
+                        <li><a class="hover:text-blue-700 focus:outline-none focus:underline" href="#">About Us</a></li>
+                        <li><a class="hover:text-blue-700 focus:outline-none focus:underline" href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">
+                        Contact Info
+                    </h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>
+                            <a class="hover:text-blue-700 focus:outline-none focus:underline" href="mailto:support@sanafish.com">
+                                <i class="fas fa-envelope mr-2">
+                                </i>
+                                support@sanafish.com
+                            </a>
+                        </li>
+                        <li>
+                            <a class="hover:text-blue-700 focus:outline-none focus:underline" href="tel:+1234567890">
+                                <i class="fas fa-phone mr-2">
+                                </i>
+                                +1 (234) 567-890
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Social Links -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">
+                        Follow Us
+                    </h3>
+                    <ul class="flex space-x-4 text-2xl">
+                        <li><a href="#" class="hover:text-blue-700" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
+                        <li><a href="#" class="hover:text-blue-700" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
+                        <li><a href="#" class="hover:text-blue-700" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                        <li><a href="#" class="hover:text-blue-700" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+        <script src="assets/js/search.js"></script>
+        <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+        <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+        <script src="assets/js/notification.js"></script>
+
+        <script>
+                            // jQuery UI Price Slider setup
+                            $(function () {
+                                $("#slider-range").slider({
+                                    range: true,
+                                    min: 100,
+                                    max: 50000,
+                                    values: [100, 50000],
+                                    slide: function (event, ui) {
+                                        $("#amount").val("Rs. " + ui.values[0] + " - Rs. " + ui.values[1]);
+                                    }
+                                });
+                                $("#amount").val("Rs. " + $("#slider-range").slider("values", 0) +
+                                        " - Rs. " + $("#slider-range").slider("values", 1));
+                            });
+
+
+//  // Filter option click toggle
+//    document.querySelectorAll('.filter-option').forEach(option => {
+//        option.addEventListener('click', function (e) {
+//            e.preventDefault();
+//
+//            const parent = this.closest('ul');
+//            const isAlreadyActive = this.classList.contains('active-filter');
+//
+//            // Remove highlight from all siblings in this filter group
+//            parent.querySelectorAll('.filter-option').forEach(el => {
+//                el.classList.remove('bg-blue-100', 'text-blue-700', 'font-semibold', 'ring', 'ring-blue-500', 'active-filter');
+//            });
+//
+//            // If it's not already active, activate it
+//            if (!isAlreadyActive) {
+//                this.classList.add('bg-blue-100', 'text-blue-700', 'font-semibold', 'ring', 'ring-blue-500', 'active-filter');
+//            }
+//            // If it's already active, deselect it (no need to do anything further)
+//        });
+//    });
+//
+//  // Reset filters button
+//                            document.getElementById('reset-filters').addEventListener('click', () => {
+//                                document.querySelectorAll('.filter-option').forEach(el => {
+//                                    el.classList.remove('bg-blue-100', 'text-blue-700', 'font-semibold', 'ring', 'ring-blue-500');
+//                                });
+//
+//                                // Reset price slider
+//                                $("#slider-range").slider("values", [1000, 50000]);
+//                                $("#amount").val("Rs. " + 1000 + " - Rs. " + 50000);
+//
+//                                // Reset other filters or reload products here if needed
+//                                console.log("Filters reset");
+//                            });
+
+                            // Filter option highlight behavior
+                            document.querySelectorAll('.filter-option').forEach(option => {
+                                option.addEventListener('click', function (e) {
+                                    e.preventDefault();
+
+                                    const parent = this.closest('ul');
+
+                                    // Remove highlight from all sibling options in this group
+                                    parent.querySelectorAll('.filter-option').forEach(el => {
+                                        el.classList.remove('bg-blue-100', 'text-blue-700', 'font-semibold', 'ring', 'ring-blue-500');
+                                    });
+
+                                    // Add highlight to the clicked option
+                                    this.classList.add('bg-blue-100', 'text-blue-700', 'font-semibold', 'ring', 'ring-blue-500');
+
+                                    // You can add filtering logic here or call a function to reload product results
+                                    console.log(`Filter selected: ${this.dataset.type} = ${this.dataset.value}`);
+                                });
+                            });
+
+                            // Reset filters button
+                            document.getElementById('reset-filters').addEventListener('click', () => {
+                                document.querySelectorAll('.filter-option').forEach(el => {
+                                    el.classList.remove('bg-blue-100', 'text-blue-700', 'font-semibold', 'ring', 'ring-blue-500');
+                                });
+
+                                // Reset price slider
+                                $("#slider-range").slider("values", [100, 50000]);
+                                $("#amount").val("Rs. " + 100 + " - Rs. " + 50000);
+
+                                // Reset other filters or reload products here if needed
+                                console.log("Filters reset");
+                            });
+
+                            // Hamburger toggle mobile menu
+                            document.getElementById('hamburger').addEventListener('click', () => {
+                                document.getElementById('mobile-menu').classList.remove('hidden');
+                            });
+                            document.getElementById('mobile-menu-close').addEventListener('click', () => {
+                                document.getElementById('mobile-menu').classList.add('hidden');
+                            });
+
+                            // Profile menu toggle
+                            document.getElementById('profile-toggle').addEventListener('click', () => {
+                                document.getElementById('profile-menu').classList.toggle('hidden');
+                            });
+
+                            // Sidebar toggle on mobile
+                            function toggleSidebar() {
+                                const sidebar = document.getElementById("sidebar");
+                                sidebar.classList.toggle("hidden");
+                            }
+
+                            // Initialize jQuery UI slider
+                            $(function () {
+                                $("#slider-range").slider({
+                                    range: true,
+                                    min: 0,
+                                    max: 100000,
+                                    values: [100, 50000],
+                                    slide: function (event, ui) {
+                                        $("#amount").val("Rs. " + ui.values[0].toLocaleString() + " - Rs. " + ui.values[1].toLocaleString());
+                                    }
+                                });
+                                $("#amount").val("Rs. " + $("#slider-range").slider("values", 0).toLocaleString() +
+                                        " - Rs. " + $("#slider-range").slider("values", 1).toLocaleString());
+                            });
+
+   document.getElementById("reset-filters").addEventListener("click", function () {
+        location.reload();
+    });
+
+        </script>
+    </body>
+
+</html>
+
+
+
+

@@ -1,0 +1,274 @@
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>
+        Sana Fish - Home
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <link href="assets/css/main1.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/notification.css"/>
+</head>
+
+<body class="min-h-screen flex flex-col" onload="loadCartItems();">
+<header class="bg-white shadow sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between h-auto py-3 gap-y-2">
+        <!-- Logo -->
+        <div class="flex items-center space-x-2 text-blue-700 font-semibold text-xl select-none w-full sm:w-auto justify-between">
+            <a href="index.html" class="flex items-center space-x-2" aria-label="Sana Fish homepage">
+                <img src="https://storage.googleapis.com/a1aa/image/336cee22-9861-4297-dee4-1946619d156c.jpg" alt="Sana Fish Logo" class="w-8 h-8" loading="lazy" />
+                <span>Sana Fish</span>
+            </a>
+
+            <!-- Hamburger (Visible on small devices only) -->
+            <button id="hamburger" class="text-2xl sm:hidden focus:ring-2 focus:ring-blue-500 rounded" aria-label="Menu">
+                ☰
+            </button>
+        </div>
+
+        <!-- Right Icons & Search -->
+        <nav class="flex flex-wrap items-center justify-end space-x-4 w-full sm:w-auto">
+            <!-- Search Bar -->
+            <div class="relative w-full sm:w-48 md:w-60 lg:w-72 order-2 sm:order-none mt-2 sm:mt-0">
+                <input type="search" id="search" name="search"
+                    class="w-full rounded-full border border-blue-300 py-2 pl-10 pr-4 text-blue-900 placeholder-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition text-sm"
+                    placeholder="Search fish, aquariums..." autocomplete="off" />
+                <span class="absolute inset-y-0 left-3 flex items-center text-blue-400 pointer-events-none">
+                    <i class="fas fa-search"></i>
+                </span>
+            </div>
+
+            <!-- Icons -->
+            <div class="flex items-center space-x-3 text-blue-700 order-1 sm:order-none w-full sm:w-auto justify-end">
+                <!-- Wishlist -->
+                <button aria-label="Wishlist" class="relative focus:ring-2 focus:ring-blue-500 rounded">
+                    <i class="fas fa-heart fa-lg"></i>
+                    <span class="absolute -top-1 -right-2 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center font-semibold">3</span>
+                </button>
+
+                <!-- Cart -->
+                <button aria-label="Cart" class="relative focus:ring-2 focus:ring-blue-500 rounded">
+                    <i class="fas fa-shopping-cart fa-lg"></i>
+                    <span class="absolute -top-1 -right-2 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center font-semibold">2</span>
+                </button>
+
+                <!-- Profile -->
+                <div class="relative" id="profile-container">
+                    <button id="profile-toggle" aria-label="User profile menu" class="focus:ring-2 focus:ring-blue-500 rounded">
+                        <i class="fas fa-user-circle fa-lg"></i>
+                    </button>
+                    <div class="my-account-dropdown hidden absolute right-0 mt-2 w-64 bg-white border rounded-lg shadow-lg z-50 p-4 space-y-3" id="profile-menu">
+                        <span class="text-sm font-semibold text-gray-700 block border-b pb-2">Quick Links</span>
+                        <ul class="space-y-2 text-blue-700">
+                            <li><a href="my-account.html"><i class="fas fa-user mr-2"></i> My Account</a></li>
+                            <li><a href="#"><i class="fas fa-headset mr-2"></i> Support</a></li>
+                            <li><a href="#"><i class="fas fa-globe mr-2"></i> Language</a></li>
+                        </ul>
+                        <div class="border-t pt-3">
+                            <a href="sign-in.html" class="block text-blue-600 font-semibold">Login</a>
+                            <p class="text-sm mt-1">No account yet? <a href="sign-up.html" class="text-blue-500 font-medium">REGISTER HERE</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu (No change) -->
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-64 bg-white shadow-lg p-6 overflow-y-auto z-50 hidden flex-col space-y-6">
+        <button id="mobile-menu-close" class="self-end text-blue-700 text-3xl focus:ring-2 focus:ring-blue-500 rounded">×</button>
+        <nav class="flex flex-col space-y-4 text-blue-700 font-semibold text-lg">
+            <a href="#">Menu-1</a>
+            <a href="#">Menu-2</a>
+            <a href="#">Menu-3</a>
+            <a href="#">Menu-4</a>
+            <a href="#">Menu-5</a>
+            <a href="#">View Cart</a>
+        </nav>
+    </div>
+</header>
+    <body class="bg-gray-50 text-gray-800">
+
+  <main class="main-wrapper py-12">
+
+    <!-- Start Cart Area -->
+    <div class="container mx-auto px-4">
+      <div class="bg-white shadow-lg rounded-lg p-6">
+        <div class="flex items-center justify-between mb-6 border-b pb-4">
+          <h2 class="text-2xl font-semibold">Your Cart</h2>
+          <a href="#" class="text-red-500 hover:underline text-sm">Clear Shopping Cart</a>
+        </div>
+
+        <!-- Cart Table -->
+        <div class="overflow-x-auto mb-10">
+          <table class="min-w-full table-auto">
+            <thead class="bg-gray-100">
+              <tr class="text-left text-sm uppercase tracking-wide text-gray-600">
+                <th class="p-3"></th>
+                <th class="p-3">Product</th>
+                <th class="p-3"></th>
+                <th class="p-3">Price</th>
+                <th class="p-3">Quantity</th>
+                <th class="p-3">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody id="cart-item-container" class="divide-y">
+
+              <!-- Sample Cart Row -->
+              <tr id="cart-item-row" class="text-sm">
+                <td class="p-3">
+                  <a href="#" class="text-red-500 hover:text-red-700"><i class="fal fa-times"></i></a>
+                </td>
+                <td class="p-3">
+                  <a href="#"><img src="./assets/images/product/product-01.png" alt="Product" class="w-16 h-16 object-cover rounded-md" /></a>
+                </td>
+                <td class="p-3">
+                  <a href="#" class="font-medium text-blue-600 hover:underline">Title</a>
+                </td>
+                <td class="p-3">Rs. <span>100,000.00</span></td>
+                <td class="p-3">
+                  <input type="number" class="w-16 border border-gray-300 rounded text-center" value="1" />
+                </td>
+                <td class="p-3">Rs. <span>100,000.00</span></td>
+              </tr>
+              <!-- End Sample Row -->
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Order Summary -->
+          <div class="flex flex-col items-end">
+          <div class="w-full max-w-md bg-gray-100 p-6 rounded-lg mt-10">
+            <h5 class="text-xl font-semibold mb-5">Order Summary</h5>
+            <div class="overflow-x-auto">
+              <table class="w-full mb-6 text-sm">
+                <tbody>
+                  <tr class="border-b">
+                    <td class="py-2 font-medium">Quantities</td>
+                    <td class="py-2 text-right order-total-amount" id="order-total-quantity">1</td>
+                  </tr>
+                  <tr class="font-semibold">
+                    <td class="py-2">Total</td>
+                    <td class="py-2 text-right order-total-amount">Rs. <span id="order-total-amount">100,000.00</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <a href="checkout.html" class="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded transition">Process to Checkout</a>
+          </div>
+        </div>
+
+    <!-- End Cart Area -->
+
+    <!-- Why Us Section -->
+        <section aria-labelledby="why-us-title" class="mb-16 px-4 sm:px-0">
+            <h2 class="text-3xl font-semibold text-blue-800 mb-10 text-center select-none" id="why-us-title">Why People
+                Choose Us</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+                <div class="flex flex-col items-center bg-blue-50 rounded-lg p-6 text-blue-700 text-center shadow-sm">
+                    <i class="fas fa-truck fa-3x mb-4"></i>
+                    <h3 class="font-semibold text-lg mb-2">Fast &amp; Secure Delivery</h3>
+                    <p class="text-sm max-w-xs">We ensure your fish arrive quickly and safely to your doorstep.</p>
+                </div>
+                <div class="flex flex-col items-center bg-blue-50 rounded-lg p-6 text-blue-700 text-center shadow-sm">
+                    <i class="fas fa-shield-alt fa-3x mb-4"></i>
+                    <h3 class="font-semibold text-lg mb-2">100% Guarantee On Product</h3>
+                    <p class="text-sm max-w-xs">Quality assured fish with a full satisfaction guarantee.</p>
+                </div>
+                <div class="flex flex-col items-center bg-blue-50 rounded-lg p-6 text-blue-700 text-center shadow-sm">
+                    <i class="fas fa-sync-alt fa-3x mb-4"></i>
+                    <h3 class="font-semibold text-lg mb-2">24 Hour Return Policy</h3>
+                    <p class="text-sm max-w-xs">Easy returns within 24 hours if you’re not satisfied.</p>
+                </div>
+                <div class="flex flex-col items-center bg-blue-50 rounded-lg p-6 text-blue-700 text-center shadow-sm">
+                    <i class="fas fa-star fa-3x mb-4"></i>
+                    <h3 class="font-semibold text-lg mb-2">Next Level Pro Quality</h3>
+                    <p class="text-sm max-w-xs">Premium fish sourced from expert breeders.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-blue-100 text-blue-900 select-none">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            <!-- About Sana Fish -->
+            <div>
+                <h3 class="font-semibold text-lg mb-4">About Sana Fish</h3>
+                <p class="text-sm max-w-xs">Connecting fish lovers &amp; sellers across the world.</p>
+            </div>
+            <!-- Quick Links -->
+            <div>
+                <h3 class="font-semibold text-lg mb-4">Quick Links</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a class="hover:text-blue-700 focus:outline-none focus:underline" href="index.html">Home</a>
+                    </li>
+                    <li><a class="hover:text-blue-700 focus:outline-none focus:underline" href="#">Shop</a></li>
+                    <li><a class="hover:text-blue-700 focus:outline-none focus:underline" href="#">About Us</a></li>
+                    <li><a class="hover:text-blue-700 focus:outline-none focus:underline" href="#">Contact</a></li>
+                </ul>
+            </div>
+            <!-- Contact Info -->
+            <div>
+                <h3 class="font-semibold text-lg mb-4">
+                    Contact Info
+                </h3>
+                <ul class="space-y-2 text-sm">
+                    <li>
+                        <a class="hover:text-blue-700 focus:outline-none focus:underline"
+                            href="mailto:support@sanafish.com">
+                            <i class="fas fa-envelope mr-2">
+                            </i>
+                            support@sanafish.com
+                        </a>
+                    </li>
+                    <li>
+                        <a class="hover:text-blue-700 focus:outline-none focus:underline" href="tel:+1234567890">
+                            <i class="fas fa-phone mr-2">
+                            </i>
+                            +1 (234) 567-890
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <!-- Social Icons -->
+            <div>
+                <h3 class="font-semibold text-lg mb-4">
+                    Follow Us
+                </h3>
+                <div class="flex space-x-6 text-blue-700 text-xl">
+                    <a aria-label="Facebook"
+                        class="hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+                        href="#">
+                        <i class="fab fa-facebook-square">
+                        </i>
+                    </a>
+                    <a aria-label="Instagram"
+                        class="hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+                        href="#">
+                        <i class="fab fa-instagram">
+                        </i>
+                    </a>
+                    <a aria-label="YouTube"
+                        class="hover:text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+                        href="#">
+                        <i class="fab fa-youtube">
+                        </i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-blue-300 text-center py-4 text-sm text-blue-700">
+            © 2025 Sana Fish. All rights reserved.
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/notification.js"></script>
+    <script src="assets/js/cart.js"></script>
+</body>
+
+</html>

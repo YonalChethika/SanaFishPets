@@ -1,0 +1,658 @@
+
+
+<!DOCTYPE html>
+<html lang="en" >
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Sana Fish Admin Dashboard</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <<link rel="stylesheet" href="assets/css/notification.css"/>
+        <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+            rel="stylesheet"
+            />
+        <style>
+            /* Scrollbar styling for the tables */
+            .scrollbar-thin::-webkit-scrollbar {
+                width: 6px;
+                height: 6px;
+            }
+            .scrollbar-thin::-webkit-scrollbar-thumb {
+                background-color: rgba(107, 114, 128, 0.5);
+                border-radius: 10px;
+            }
+            .scrollbar-thin {
+                scrollbar-width: thin;
+                scrollbar-color: rgba(107, 114, 128, 0.5) transparent;
+            }
+        </style>
+    </head>
+    <body class="bg-gray-50 min-h-screen flex flex-col" onload="loadAdmin(); loadAdminOrders();">
+
+        <!-- Header -->
+        <header class="bg-white shadow flex justify-between items-center px-6 py-4">
+            <h1 class="text-2xl font-bold text-blue-900">Sana Fish Admin Dashboard</h1>
+            <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">Logout</button>
+        </header>
+
+        <div class="flex flex-1 overflow-hidden">
+
+            <!-- Sidebar -->
+            <aside class="w-24 bg-white shadow-md flex flex-col items-center py-6 space-y-6 border-r border-gray-200">
+                <!-- Each item: icon inside circle + tooltip -->
+                <button id="btn-category" class="group sidebar-btn active" data-section="category" aria-label="Manage Categories" title="Categories">
+                    <div class="w-12 h-12 rounded-full bg-blue-100 group-hover:bg-blue-600 flex items-center justify-center text-blue-600 group-hover:text-white transition">
+                        <i class="fas fa-list"></i>
+                    </div>
+                </button>
+                <button class="group sidebar-btn" data-section="city" aria-label="Manage Cities" title="Cities">
+                    <div class="w-12 h-12 rounded-full bg-green-100 group-hover:bg-green-600 flex items-center justify-center text-green-600 group-hover:text-white transition">
+                        <i class="fas fa-city"></i>
+                    </div>
+                </button>
+                <button class="group sidebar-btn" data-section="color" aria-label="Manage Colors" title="Colors">
+                    <div class="w-12 h-12 rounded-full bg-red-100 group-hover:bg-red-600 flex items-center justify-center text-red-600 group-hover:text-white transition">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                </button>
+                <button class="group sidebar-btn" data-section="storage" aria-label="Manage Storage Options" title="Storage">
+                    <div class="w-12 h-12 rounded-full bg-yellow-100 group-hover:bg-yellow-600 flex items-center justify-center text-yellow-600 group-hover:text-white transition">
+                        <i class="fas fa-box"></i>
+                    </div>
+                </button>
+                <button class="group sidebar-btn" data-section="variety" aria-label="Manage Varieties" title="Varieties">
+                    <div class="w-12 h-12 rounded-full bg-purple-100 group-hover:bg-purple-600 flex items-center justify-center text-purple-600 group-hover:text-white transition">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                </button>
+                <button class="group sidebar-btn" data-section="productStatus" aria-label="Update Product Status" title="Product Status">
+                    <div class="w-12 h-12 rounded-full bg-indigo-100 group-hover:bg-indigo-600 flex items-center justify-center text-indigo-600 group-hover:text-white transition">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                </button>
+                <button class="group sidebar-btn" data-section="adminOrders" aria-label="Manage Orders" title="Order Management">
+                    <div class="w-12 h-12 rounded-full bg-blue-100 group-hover:bg-blue-600 flex items-center justify-center text-blue-600 group-hover:text-white transition">
+                        <i class="fas fa-truck-loading"></i>
+                    </div>
+                </button>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="flex-1 p-8 overflow-auto scrollbar-thin">
+
+
+
+
+
+
+                <section class="admin-section" id="category-section">
+                    <h2 class="text-2xl font-bold mb-8 text-blue-700">Manage Categories</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-blue-100">
+                            <h3 class="text-lg font-semibold mb-4 text-gray-800">Add New Category</h3>
+                            <input 
+                                type="text" 
+                                id="categoryInput" 
+                                placeholder="Enter category name" 
+                                class="w-full border border-gray-300 px-4 py-2 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                                />
+                            <button 
+                                onclick="addCategory()" 
+                                class="bg-blue-600 text-white px-4 py-2 rounded-lg w-full hover:bg-blue-700 transition-all duration-300 font-semibold"
+                                >
+                                Add Category
+                            </button>
+                        </div>
+
+
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-blue-100 overflow-auto max-h-[400px]">
+                            <h3 class="text-lg font-semibold mb-4 text-gray-800">Existing Categories</h3>
+                            <table class="min-w-full table-auto border-collapse text-sm">
+                                <thead class="bg-blue-50 sticky top-0 z-10">
+                                    <tr>
+                                        <th class="border border-gray-300 px-4 py-3 text-left font-medium text-gray-700">ID</th>
+                                        <th class="border border-gray-300 px-4 py-3 text-left font-medium text-gray-700">Category Name</th>
+                                        <th class="border border-gray-300 px-4 py-3 text-center font-medium text-gray-700">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="categoryList" class="divide-y divide-gray-100 bg-white">
+
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </section>
+
+
+
+                <!-- Section: City -->
+                <section class="admin-section hidden" id="city-section">
+                    <h2 class="text-xl font-semibold mb-6 text-green-700">Manage Cities</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-white p-6 rounded shadow">
+                            <h3 class="text-lg font-semibold mb-4">Add New City</h3>
+                            <input type="text" id="cityInput" placeholder="City Name" class="w-full border px-3 py-2 rounded mb-4" />
+                            <button onclick="addCity()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 w-full">Add City</button>
+                        </div>
+                        <div class="bg-white p-6 rounded shadow overflow-auto max-h-[400px]">
+                            <h3 class="text-lg font-semibold mb-4">Existing Cities</h3>
+                            <table class="min-w-full table-auto border-collapse border border-gray-300">
+                                <thead class="bg-green-50 sticky top-0">
+                                    <tr>
+                                        <th class="border border-gray-300 px-4 py-2 text-left">ID</th>
+                                        <th class="border border-gray-300 px-4 py-2 text-left">City Name</th>
+                                        <th class="border border-gray-300 px-4 py-2 text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cityList" class="divide-y divide-gray-200">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-section hidden" id="color-section">
+                    <h2 class="text-xl font-semibold mb-6 text-red-700">Manage Colors</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                        <!-- Add Color Form -->
+                        <div id="color-form-container" class="bg-white p-6 rounded shadow">
+                            <h3 class="text-lg font-semibold mb-4">Add New Color</h3>
+                            <input type="text" id="colorInput" placeholder="Color Name" class="w-full border px-3 py-2 rounded mb-4" />
+                            <button onclick="addColor()" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 w-full">Add Color</button>
+                        </div>
+
+                        <!-- Color Table -->
+                        <div id="color-table-container" class="bg-white p-6 rounded shadow overflow-auto max-h-[400px]">
+                            <h3 class="text-lg font-semibold mb-4">Existing Colors</h3>
+                            <table id="colorTable" class="min-w-full table-auto border-collapse border border-gray-300">
+                                <thead id="colorTableHead" class="bg-red-50 sticky top-0">
+                                    <tr>
+                                        <th class="border border-gray-300 px-4 py-2 text-left">ID</th>
+                                        <th class="border border-gray-300 px-4 py-2 text-left">Color Name</th>
+                                        <th class="border border-gray-300 px-4 py-2 text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="colorTableBody" class="divide-y divide-gray-200">
+                                    <!-- JS loads rows here -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <section class="admin-section hidden" id="storage-section">
+                    <h2 class="text-xl font-semibold mb-6 text-yellow-700">Manage Storage Options</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-white p-6 rounded shadow">
+                            <h3 class="text-lg font-semibold mb-4">Add New Storage Option</h3>
+                            <input type="text" id="storageInput" placeholder="Storage Option" class="w-full border px-3 py-2 rounded mb-4" />
+                            <button onclick="addStorage()" class="bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700 w-full">Add Storage</button>
+                        </div>
+                        <div class="bg-white p-6 rounded shadow overflow-auto max-h-[400px]">
+                            <h3 class="text-lg font-semibold mb-4">Existing Storage Options</h3>
+                            <table class="min-w-full table-auto border-collapse border border-gray-300">
+                                <thead class="bg-yellow-50 sticky top-0">
+                                    <tr>
+                                        <th class="border border-gray-300 px-4 py-2 text-left">ID</th>
+                                        <th class="border border-gray-300 px-4 py-2 text-left">Storage Option</th>
+                                        <th class="border border-gray-300 px-4 py-2 text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="storageList" class="divide-y divide-gray-200">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Variety -->
+                <section class="admin-section hidden" id="variety-section">
+                    <h2 class="text-xl font-semibold mb-6 text-purple-700">Manage Varieties</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                        <div class="bg-white p-6 rounded shadow">
+                            <h3 class="text-lg font-semibold mb-4">Add New Variety</h3>
+                            <select id="varietyCategorySelect" class="w-full border px-3 py-2 rounded mb-4">
+                                <option value="" disabled selected>Select Category</option>
+                            </select>
+                            <input type="text" id="varietyInput" placeholder="Variety Name" class="w-full border px-3 py-2 rounded mb-4" />
+                            <button onclick="addVariety()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 w-full">Add Variety</button>
+                        </div>
+
+                        <div class="bg-white p-6 rounded shadow overflow-auto max-h-[400px]">
+                            <h3 class="text-lg font-semibold mb-4">Existing Varieties</h3>
+                            <table class="min-w-full table-auto border-collapse border border-gray-300">
+                                <thead class="bg-purple-50 sticky top-0">
+                                    <tr>
+                                        <th class="border border-gray-300 px-4 py-2 text-left">ID</th>
+                                        <th class="border border-gray-300 px-4 py-2 text-left">Category</th>
+                                        <th class="border border-gray-300 px-4 py-2 text-left">Variety Name</th>
+                                        <th class="border border-gray-300 px-4 py-2 text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="varietyList" class="divide-y divide-gray-200">
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section class="admin-section hidden" id="productStatus-section">
+                    <h2 class="text-xl font-semibold mb-6 text-indigo-700">Update Product Status</h2>
+                    <div class="bg-white p-6 rounded shadow overflow-auto max-h-[500px]">
+                        <table class="min-w-full table-auto border-collapse border border-gray-300">
+                            <thead class="bg-indigo-50 sticky top-0">
+                                <tr>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Product ID</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Product Name</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Price (Rs)</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Qty</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Current Status</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-center">Change Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productStatusTable" class="divide-y divide-gray-200">
+                                <!-- JS will inject rows here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+                <section class="admin-section hidden" id="adminOrders-section">
+                    <h2 class="text-xl font-semibold mb-6 text-blue-700">Order Management</h2>
+                    <div class="bg-white p-6 rounded shadow overflow-auto max-h-[500px]">
+                        <table class="min-w-full table-auto border-collapse border border-gray-300">
+                            <thead class="bg-blue-50 sticky top-0">
+                                <tr>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Order ID</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Client</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Product</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Seller</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Quantity</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Delivery Type</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left">Status</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-center">Update Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminOrdersTable" class="divide-y divide-gray-200">
+                                <!-- JS will inject order rows here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+
+            </main>
+        </div>
+
+        <script src="assets/js/admin-dashboard.js"></script>
+        <script src="assets/js/notification.js"></script>
+        <script src="assets/js/adminorders.js"></script>
+        <script>
+                                // Sidebar button toggling & section showing
+                                const sidebarButtons = document.querySelectorAll(".sidebar-btn");
+                                const sections = document.querySelectorAll(".admin-section");
+
+                                sidebarButtons.forEach(btn => {
+                                    btn.addEventListener("click", () => {
+                                        // Remove active class from all buttons
+                                        sidebarButtons.forEach(b => b.classList.remove("active"));
+                                        // Hide all sections
+                                        sections.forEach(s => s.classList.add("hidden"));
+
+                                        // Activate clicked button
+                                        btn.classList.add("active");
+
+                                        // Show related section
+                                        const sectionId = btn.getAttribute("data-section") + "-section";
+                                        document.getElementById(sectionId).classList.remove("hidden");
+                                    });
+                                });
+
+
+
+
+                                //    // Sample data (replace with backend fetch)
+                                //    const categories = [
+                                //      { id: 1, name: "Fish" },
+                                //      { id: 2, name: "Seafood" },
+                                //      { id: 3, name: "Aquatic Plants" },
+                                //    ];
+                                //    const cities = [
+                                //      { id: 1, name: "Colombo" },
+                                //      { id: 2, name: "Galle" },
+                                //    ];
+                                //    const colors = [
+                                //      { id: 1, name: "Red" },
+                                //      { id: 2, name: "Blue" },
+                                //    ];
+                                //    const storages = [
+                                //      { id: 1, name: "Frozen" },
+                                //      { id: 2, name: "Fresh" },
+                                //    ];
+                                //    const varieties = [
+                                //      { id: 1, categoryId: 1, categoryName: "Fish", name: "Goldfish" },
+                                //      { id: 2, categoryId: 2, categoryName: "Seafood", name: "Shrimp" },
+                                //    ];
+                                //    const products = [
+                                //      { id: 1, name: "Golden Guppy", status: "Available" },
+                                //      { id: 2, name: "Tiger Prawn", status: "Out of Stock" },
+                                //    ];
+                                //
+                                //    // Populate lists on page load
+                                //    window.onload = () => {
+                                //      loadCategories();
+                                //      loadCities();
+                                //      loadColors();
+                                //      loadStorages();
+                                //      loadVarieties();
+                                //      loadVarietyCategoryDropdown();
+                                //      loadProductStatus();
+                                //    };
+                                //
+                                //    function loadCategories() {
+                                //      const tbody = document.getElementById("categoryList");
+                                //      tbody.innerHTML = "";
+                                //      categories.forEach(cat => {
+                                //        tbody.innerHTML += `
+                                //          <tr>
+                                //            <td class="border border-gray-300 px-4 py-2">${cat.id}</td>
+                                //            <td class="border border-gray-300 px-4 py-2">${cat.name}</td>
+                                //            <td class="border border-gray-300 px-4 py-2 text-center">
+                                //              <button class="text-red-600 hover:text-red-800" onclick="deleteCategory(${cat.id})">
+                                //                <i class="fas fa-trash"></i>
+                                //              </button>
+                                //            </td>
+                                //          </tr>
+                                //        `;
+                                //      });
+                                //    }
+                                //    function loadCities() {
+                                //      const tbody = document.getElementById("cityList");
+                                //      tbody.innerHTML = "";
+                                //      cities.forEach(city => {
+                                //        tbody.innerHTML += `
+                                //          <tr>
+                                //            <td class="border border-gray-300 px-4 py-2">${city.id}</td>
+                                //            <td class="border border-gray-300 px-4 py-2">${city.name}</td>
+                                //            <td class="border border-gray-300 px-4 py-2 text-center">
+                                //              <button class="text-red-600 hover:text-red-800" onclick="deleteCity(${city.id})">
+                                //                <i class="fas fa-trash"></i>
+                                //              </button>
+                                //            </td>
+                                //          </tr>
+                                //        `;
+                                //      });
+                                //    }
+                                //    function loadColors() {
+                                //      const tbody = document.getElementById("colorList");
+                                //      tbody.innerHTML = "";
+                                //      colors.forEach(color => {
+                                //        tbody.innerHTML += `
+                                //          <tr>
+                                //            <td class="border border-gray-300 px-4 py-2">${color.id}</td>
+                                //            <td class="border border-gray-300 px-4 py-2">${color.name}</td>
+                                //            <td class="border border-gray-300 px-4 py-2 text-center">
+                                //              <button class="text-red-600 hover:text-red-800" onclick="deleteColor(${color.id})">
+                                //                <i class="fas fa-trash"></i>
+                                //              </button>
+                                //            </td>
+                                //          </tr>
+                                //        `;
+                                //      });
+                                //    }
+                                //    function loadStorages() {
+                                //      const tbody = document.getElementById("storageList");
+                                //      tbody.innerHTML = "";
+                                //      storages.forEach(storage => {
+                                //        tbody.innerHTML += `
+                                //          <tr>
+                                //            <td class="border border-gray-300 px-4 py-2">${storage.id}</td>
+                                //            <td class="border border-gray-300 px-4 py-2">${storage.name}</td>
+                                //            <td class="border border-gray-300 px-4 py-2 text-center">
+                                //              <button class="text-red-600 hover:text-red-800" onclick="deleteStorage(${storage.id})">
+                                //                <i class="fas fa-trash"></i>
+                                //              </button>
+                                //            </td>
+                                //          </tr>
+                                //        `;
+                                //      });
+                                //    }
+                                //    function loadVarieties() {
+                                //      const tbody = document.getElementById("varietyList");
+                                //      tbody.innerHTML = "";
+                                //      varieties.forEach(variety => {
+                                //        tbody.innerHTML += `
+                                //          <tr>
+                                //            <td class="border border-gray-300 px-4 py-2">${variety.id}</td>
+                                //            <td class="border border-gray-300 px-4 py-2">${variety.categoryName}</td>
+                                //            <td class="border border-gray-300 px-4 py-2">${variety.name}</td>
+                                //            <td class="border border-gray-300 px-4 py-2 text-center">
+                                //              <button class="text-red-600 hover:text-red-800" onclick="deleteVariety(${variety.id})">
+                                //                <i class="fas fa-trash"></i>
+                                //              </button>
+                                //            </td>
+                                //          </tr>
+                                //        `;
+                                //      });
+                                //    }
+                                //
+                                //    function loadVarietyCategoryDropdown() {
+                                //      const select = document.getElementById("varietyCategorySelect");
+                                //      select.innerHTML = `<option value="" disabled selected>Select Category</option>`;
+                                //      categories.forEach(cat => {
+                                //        const option = document.createElement("option");
+                                //        option.value = cat.id;
+                                //        option.textContent = cat.name;
+                                //        select.appendChild(option);
+                                //      });
+                                //    }
+                                //
+                                //    function loadProductStatus() {
+                                //      const tbody = document.getElementById("productStatusTable");
+                                //      tbody.innerHTML = "";
+                                //      products.forEach(product => {
+                                //        tbody.innerHTML += `
+                                //          <tr>
+                                //            <td class="border border-gray-300 px-4 py-2">${product.name}</td>
+                                //            <td class="border border-gray-300 px-4 py-2">${product.status}</td>
+                                //            <td class="border border-gray-300 px-4 py-2 text-center">
+                                //              <select onchange="changeProductStatus(${product.id}, this.value)" class="border rounded px-2 py-1">
+                                //                <option value="Available" ${product.status === "Available" ? "selected" : ""}>Available</option>
+                                //                <option value="Out of Stock" ${product.status === "Out of Stock" ? "selected" : ""}>Out of Stock</option>
+                                //                <option value="Discontinued" ${product.status === "Discontinued" ? "selected" : ""}>Discontinued</option>
+                                //              </select>
+                                //            </td>
+                                //          </tr>
+                                //        `;
+                                //      });
+                                //    }
+                                //
+                                //    // Add new item functions - Replace alert with actual backend calls
+                                //    function addCategory() {
+                                //      const val = document.getElementById("categoryInput").value.trim();
+                                //      if (!val) return alert("Please enter category name");
+                                //      alert("Add Category: " + val);
+                                //      document.getElementById("categoryInput").value = "";
+                                //    }
+                                //    function addCity() {
+                                //      const val = document.getElementById("cityInput").value.trim();
+                                //      if (!val) return alert("Please enter city name");
+                                //      alert("Add City: " + val);
+                                //      document.getElementById("cityInput").value = "";
+                                //    }
+                                //    function addColor() {
+                                //      const val = document.getElementById("colorInput").value.trim();
+                                //      if (!val) return alert("Please enter color name");
+                                //      alert("Add Color: " + val);
+                                //      document.getElementById("colorInput").value = "";
+                                //    }
+                                //    function addStorage() {
+                                //      const val = document.getElementById("storageInput").value.trim();
+                                //      if (!val) return alert("Please enter storage option");
+                                //      alert("Add Storage: " + val);
+                                //      document.getElementById("storageInput").value = "";
+                                //    }
+                                //    function addVariety() {
+                                //      const categoryId = document.getElementById("varietyCategorySelect").value;
+                                //      const varietyName = document.getElementById("varietyInput").value.trim();
+                                //      if (!categoryId) return alert("Please select a category");
+                                //      if (!varietyName) return alert("Please enter variety name");
+                                //      alert(`Add Variety: ${varietyName} under category ID ${categoryId}`);
+                                //      document.getElementById("varietyCategorySelect").value = "";
+                                //      document.getElementById("varietyInput").value = "";
+                                //    }
+                                //
+                                //    // Delete item functions (demo)
+                                //    function deleteCategory(id) { if(confirm("Delete category ID " + id + "?")) alert("Deleted category "+id); }
+                                //    function deleteCity(id) { if(confirm("Delete city ID " + id + "?")) alert("Deleted city "+id); }
+                                //    function deleteColor(id) { if(confirm("Delete color ID " + id + "?")) alert("Deleted color "+id); }
+                                //    function deleteStorage(id) { if(confirm("Delete storage ID " + id + "?")) alert("Deleted storage "+id); }
+                                //    function deleteVariety(id) { if(confirm("Delete variety ID " + id + "?")) alert("Deleted variety "+id); }
+                                //
+                                //    // Change product status (demo)
+                                //    function changeProductStatus(id, newStatus) {
+                                //      alert(`Change product ID ${id} status to ${newStatus}`);
+                                //    }
+        </script>
+    </body>
+</html>
+
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sana Fish Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+   Header 
+  <header class="bg-white shadow p-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold text-gray-800">Sana Fish Admin Dashboard</h1>
+    <button class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Logout</button>
+  </header>
+
+   Main Content 
+  <main class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+     Management Cards 
+    <section class="bg-white p-4 rounded shadow">
+      <h2 class="text-lg font-semibold mb-4 border-b pb-2">Manage Categories</h2>
+      <div class="flex gap-2 mb-4">
+        <input type="text" id="categoryInput" placeholder="New Category" class="flex-1 px-3 py-2 border rounded" />
+        <button onclick="addCategory()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Add</button>
+      </div>
+      <ul id="categoryList" class="space-y-2">
+         Dynamic category list here 
+      </ul>
+    </section>
+
+    <section class="bg-white p-4 rounded shadow">
+      <h2 class="text-lg font-semibold mb-4 border-b pb-2">Manage Cities</h2>
+      <div class="flex gap-2 mb-4">
+        <input type="text" id="cityInput" placeholder="New City" class="flex-1 px-3 py-2 border rounded" />
+        <button onclick="addCity()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Add</button>
+      </div>
+      <ul id="cityList" class="space-y-2">
+         Dynamic city list here 
+      </ul>
+    </section>
+
+    <section class="bg-white p-4 rounded shadow">
+      <h2 class="text-lg font-semibold mb-4 border-b pb-2">Manage Colors</h2>
+      <div class="flex gap-2 mb-4">
+        <input type="text" id="colorInput" placeholder="New Color" class="flex-1 px-3 py-2 border rounded" />
+        <button onclick="addColor()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Add</button>
+      </div>
+      <ul id="colorList" class="space-y-2">
+         Dynamic color list here 
+      </ul>
+    </section>
+
+    <section class="bg-white p-4 rounded shadow">
+      <h2 class="text-lg font-semibold mb-4 border-b pb-2">Manage Storage Options</h2>
+      <div class="flex gap-2 mb-4">
+        <input type="text" id="storageInput" placeholder="New Storage Option" class="flex-1 px-3 py-2 border rounded" />
+        <button onclick="addStorage()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Add</button>
+      </div>
+      <ul id="storageList" class="space-y-2">
+         Dynamic storage list here 
+      </ul>
+    </section>
+
+    <section class="bg-white p-4 rounded shadow">
+      <h2 class="text-lg font-semibold mb-4 border-b pb-2">Manage Varieties</h2>
+      <div class="flex gap-2 mb-4">
+        <input type="text" id="varietyInput" placeholder="New Variety" class="flex-1 px-3 py-2 border rounded" />
+        <button onclick="addVariety()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Add</button>
+      </div>
+      <ul id="varietyList" class="space-y-2">
+         Dynamic variety list here 
+      </ul>
+    </section>
+
+     Product Status Management 
+    <section class="bg-white p-4 rounded shadow col-span-1 lg:col-span-2">
+      <h2 class="text-lg font-semibold mb-4 border-b pb-2">Update Product Status</h2>
+      <table class="min-w-full table-auto border rounded">
+        <thead>
+          <tr class="bg-gray-200">
+            <th class="px-4 py-2">Product</th>
+            <th class="px-4 py-2">Current Status</th>
+            <th class="px-4 py-2">Change To</th>
+          </tr>
+        </thead>
+        <tbody id="productStatusTable">
+           Product rows will be dynamically inserted here 
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+   Scripts 
+  <script>
+    // Placeholder JS functions for future AJAX
+    function addCategory() {
+      const name = document.getElementById("categoryInput").value;
+      // Add logic to call backend or update list
+      alert("Adding category: " + name);
+    }
+
+    function addCity() {
+      const name = document.getElementById("cityInput").value;
+      alert("Adding city: " + name);
+    }
+
+    function addColor() {
+      const name = document.getElementById("colorInput").value;
+      alert("Adding color: " + name);
+    }
+
+    function addStorage() {
+      const name = document.getElementById("storageInput").value;
+      alert("Adding storage: " + name);
+    }
+
+    function addVariety() {
+      const name = document.getElementById("varietyInput").value;
+      alert("Adding variety: " + name);
+    }
+
+    // TODO: Fetch and populate dynamic data
+  </script>
+
+</body>
+</html>-->
